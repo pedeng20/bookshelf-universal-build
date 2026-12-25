@@ -1,0 +1,105 @@
+name: Diagnose preview cache assertion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify fixed source and instrument only diagnostic test logging
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import base64,hashlib,io,json,stat,zipfile
+          def sha(raw):return hashlib.sha256(raw).hexdigest()
+          encoded=Path('藏书-iPhone-iPad-滚动优化与全局搜索版-源码.zip.b64').read_bytes()
+          normalized=encoded.removesuffix(b'\n');raw=base64.b64decode(normalized,validate=True)
+          assert base64.b64encode(raw)==normalized
+          assert len(raw)==438831 and sha(raw)=='587b96fe36dc1893ec119ef13a32e727e0d00b8c273a053a8b07c7e214a6f1ed'
+          expected={'App/Models/ImageSearchPreviewBitmap.swift': {'path': 'App/Models/ImageSearchPreviewBitmap.swift', 'bytes': 1803, 'sha256': '7cffaf5ec34673f341010b771370dc2a57dc0e1eaffead3aff7af7f0956dbc5e'}, 'App/Models/SearchPreviewDiskCache.swift': {'path': 'App/Models/SearchPreviewDiskCache.swift', 'bytes': 5202, 'sha256': '3f3b2e0a23deefde3bcf35c3b6e66cdb9fbd5d5d20e0a6f93026e896090381d4'}, 'Tests/SearchPreviewDiskCacheBehaviorTests.swift': {'path': 'Tests/SearchPreviewDiskCacheBehaviorTests.swift', 'bytes': 5950, 'sha256': '181116a0e328aa2768b5fcefaa37be634c4b4c3b4caa84b2a5d6189fc9d1a6da'}};selected={}
+          with zipfile.ZipFile(io.BytesIO(raw))as archive:
+              entries=archive.infolist();assert len(entries)==135 and archive.testzip()is None
+              assert len(entries)==len({e.filename.casefold()for e in entries}) and sum(e.file_size for e in entries)<30*1024**2
+              for entry in entries:
+                  path=PurePosixPath(entry.filename)
+                  assert not path.is_absolute()and '..'not in path.parts and '\\'not in entry.filename and ':'not in entry.filename
+                  assert not stat.S_ISLNK(entry.external_attr>>16)
+              for name,row in expected.items():
+                  data=archive.read(name);assert len(data)==row['bytes']and sha(data)==row['sha256'];selected[name]=data
+          def instrument(raw):
+              source=raw.decode('utf8')
+              before='''        func check(_ value: @autoclosure () -> Bool, _ message: String) {
+                      checks += 1; precondition(value(), message)
+                  }'''
+              after='''        func diagnosticStage(_ message: String) {
+                      FileHandle.standardError.write(Data(("DIAGNOSTIC STAGE: " + message + "\\n").utf8))
+                  }
+                  func check(_ value: @autoclosure () -> Bool, _ message: String) {
+                      checks += 1
+                      diagnosticStage("CHECK \\(checks) BEGIN: " + message)
+                      let actual = value()
+                      diagnosticStage("CHECK \\(checks) " + (actual ? "PASS: " : "FAIL: ") + message)
+                      precondition(actual, message)
+                  }'''
+              assert source.count(before)==1
+              source=source.replace(before,after,1)
+              markers=(
+                ('        let source = root.appendingPathComponent("book.pdf")', 'sourceRevision fixture BEFORE'),
+                ('        let before = try SearchPreviewDiskCache.sourceRevision(source, fallback: "a")', 'sourceRevision first BEFORE'),
+                ('        let after = try SearchPreviewDiskCache.sourceRevision(source, fallback: "a")', 'sourceRevision changed BEFORE'),
+                ('        let context = CGContext(', 'CGContext create BEFORE'),
+                ('        context.setFillColor(', 'CGContext created; drawing BEFORE'),
+                ('        let sourceBitmap = context.makeImage()!', 'CGContext makeImage BEFORE'),
+                ('        let small = ImageSearchPreviewBitmap.detached(sourceBitmap, maxSide: 640)!', 'maxSide640 BEFORE'),
+                ('        let unchanged = ImageSearchPreviewBitmap.detached(sourceBitmap, maxSide: 2200)!', 'maxSide2200 BEFORE'),
+                ('        let cropped = ImageSearchPreviewBitmap.detached(sourceBitmap, crop:', 'crop and maxSide20 BEFORE'),
+              )
+              for needle,label in markers:
+                  assert source.count(needle)==1,needle
+                  source=source.replace(needle,'        diagnosticStage('+json.dumps(label)+')\n'+needle,1)
+              source=source.replace('        check(small.width ==', '        diagnosticStage("maxSide640 AFTER: \\(small.width)x\\(small.height), rowBytes=\\(small.bytesPerRow)")\n        check(small.width ==',1)
+              return source.encode('utf8')
+
+          folder=Path('preview-diagnostic');assert not folder.exists();folder.mkdir()
+          records=[]
+          for name,original in selected.items():
+              data=instrument(original)if name=='Tests/SearchPreviewDiskCacheBehaviorTests.swift'else original
+              destination=folder/name;destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(data)
+              records.append(dict(path=name,original_bytes=len(original),original_sha256=sha(original),
+                  diagnostic_bytes=len(data),diagnostic_sha256=sha(data),changed=data!=original))
+          assert [r['path']for r in records if r['changed']]==['Tests/SearchPreviewDiskCacheBehaviorTests.swift']
+          proof=dict(format='bookshelf-preview-cache-diagnostic-source-v1',source_archive_sha256='587b96fe36dc1893ec119ef13a32e727e0d00b8c273a053a8b07c7e214a6f1ed',
+              source_archive_bytes=438831,source_archive_members=135,library_functions_changed=False,
+              assertions_removed=False,only_test_logging_instrumented=True,optimization='-Onone',files=records,
+              old4007_suites_rerun=False,IPA_generated=False,signed=False,installed=False)
+          (folder/'diagnostic-source-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+          print(json.dumps(proof))
+          PY
+      - name: Compile and execute only preview cache with live assertion labels
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version 2>&1 | tee preview-diagnostic/environment.log
+          xcrun --sdk macosx --show-sdk-version 2>&1 | tee -a preview-diagnostic/environment.log
+          uname -m | tee -a preview-diagnostic/environment.log
+          xcrun swiftc -Onone -g -swift-version 5 -parse-as-library             preview-diagnostic/App/Models/ImageSearchPreviewBitmap.swift             preview-diagnostic/App/Models/SearchPreviewDiskCache.swift             preview-diagnostic/Tests/SearchPreviewDiskCacheBehaviorTests.swift             -o preview-diagnostic/preview-disk-cache-diagnostic 2>&1 | tee preview-diagnostic/compile.log
+          preview-diagnostic/preview-disk-cache-diagnostic 2>&1 | tee preview-diagnostic/native.log
+      - name: Preserve diagnostic output even when the assertion fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Preview-Cache-Diagnostic
+          path: |
+            preview-diagnostic/*.log
+            preview-diagnostic/diagnostic-source-proof.json
+            preview-diagnostic/Tests/SearchPreviewDiskCacheBehaviorTests.swift
+          if-no-files-found: warn
+          retention-days: 7
