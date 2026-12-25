@@ -203,10 +203,11 @@ jobs:
           xcodebuild -workspace app-source/Bookshelf.xcworkspace -scheme Bookshelf -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath app-source/build/feature-sync-simulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tee app-source/build-artifacts/production-simulator-build.log
           xcrun lipo -archs app-source/build/feature-sync-simulator/Build/Products/Debug-iphonesimulator/Bookshelf.app/Bookshelf | grep -qw arm64
       - name: Actually launch production reader on iPhone and iPad simulators
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
-          bash app-source/Scripts/test-reader-smoke-on-simulator.sh "$GITHUB_WORKSPACE/app-source/build/feature-sync-simulator/Build/Products/Debug-iphonesimulator/Bookshelf.app"
+          bash -x app-source/Scripts/test-reader-smoke-on-simulator.sh "$GITHUB_WORKSPACE/app-source/build/feature-sync-simulator/Build/Products/Debug-iphonesimulator/Bookshelf.app"
       - name: Actually execute production touch XCTest on iPhone and iPad
         shell: bash
         run: |
@@ -241,6 +242,49 @@ jobs:
               actual_simulator_ui_test_performed=False,actual_iPhone_test_performed=False,actual_iPad_test_performed=False)
           (folder/'feature-sync-ipa-verification.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
           PY
+      - name: Collect bounded simulator platform diagnostics
+        if: always()
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,os,re,signal,subprocess,time
+          out=Path('app-source/build-artifacts/platform-diagnostics');out.mkdir(parents=True,exist_ok=True)
+          records=[]
+          def capture(label,command,seconds):
+              started=time.monotonic();process=None;raw=b'';timed_out=False;error=''
+              try:
+                  process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+                  try:raw,_=process.communicate(timeout=seconds)
+                  except subprocess.TimeoutExpired:
+                      timed_out=True
+                      try:os.killpg(process.pid,signal.SIGKILL)
+                      except ProcessLookupError:pass
+                      try:raw,_=process.communicate(timeout=3)
+                      except subprocess.TimeoutExpired:error='process did not reap within3s after SIGKILL'
+              except Exception as exc:error=repr(exc)
+              (out/(label+'.log')).write_bytes(raw)
+              records.append(dict(label=label,command=command,timeout_seconds=seconds,timed_out=timed_out,
+                  returncode=process.returncode if process else None,error=error,elapsed_seconds=round(time.monotonic()-started,3)))
+              return raw
+          capture('simctl-list',['xcrun','simctl','list','--json'],25)
+          raw=capture('process-names',['/bin/ps','-axo','pid,ppid,etime,stat,comm'],15)
+          pattern=re.compile(r'simctl|Simulator|CoreSimulator|launchd_sim|installd|amfid|syspolicyd|Bookshelf|xcodebuild|runningboardd|testmanagerd',re.I)
+          (out/'related-processes.log').write_text('\n'.join(line for line in raw.decode(errors='replace').splitlines()if pattern.search(line))+'\n')
+          # No environment dump or arbitrary user files. This is a fresh hosted runner.
+          log=Path.home()/'Library/Logs/CoreSimulator/CoreSimulator.log'
+          try:
+              with log.open('rb')as stream:
+                  stream.seek(0,2);size=stream.tell();stream.seek(max(0,size-1024*1024));tail=stream.read(1024*1024)
+              (out/'CoreSimulator.log.tail').write_bytes(tail)
+              log_state=dict(present=True,total_bytes=size,captured_bytes=len(tail))
+          except OSError as exc:log_state=dict(present=False,error=repr(exc))
+          report=dict(format='bookshelf-hosted-simulator-platform-diagnostics-v1',observational_only=True,
+              app_source_or_gates_modified=False,process_records=records,CoreSimulator_log=log_state)
+          (out/'collection.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
       - name: Preserve diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -249,6 +293,7 @@ jobs:
           path: |
             app-source/build-artifacts/*.log
             app-source/build-artifacts/reader-smoke-evidence/**
+            app-source/build-artifacts/platform-diagnostics/**
             app-source/build-artifacts/reader-swipe-ui/**
           if-no-files-found: warn
       - name: Upload actual compiled IPA and current native evidence
