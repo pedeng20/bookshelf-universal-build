@@ -1,9 +1,21 @@
-# Bookshelf universal app build
+# 藏书：iPhone / iPad 通用应用
 
-Public application source and synthetic tests for the local Bookshelf iPhone/iPad reader. Minimum iOS/iPadOS 17; version 1.8.0, build 17.
+当前源码版本为 **1.8.1，build 18**，最低 iOS / iPadOS 17。应用在 iPhone 和 iPad 上共用书库、分类、新书入库、馆藏浏览、PDF 阅读器及本地整图与局部检索逻辑。
 
-This repository contains only application source snapshots, synthetic regression fixtures, and the macOS build workflow. Personal books, PDF files, museum photographs, library catalogs, feature vectors, AI model weights, and signing credentials are not included.
+本次修订增加年份旧到新 / 新到旧排序及选择保存，改进已授权书库的自动恢复，明确手机功能入口，手机搜图结果使用两列，图片对比在同屏并排显示，并修正 PDF 画布初始化、布局和视图交接的风险。
 
-Current source archive SHA256: `148b5c7bca4626782f411dbdb34cfa935380769a818a6fbb5c2b443bcafa5e7b`. The older source snapshot is used only to verify unchanged historical test inputs.
+这是所有者已授权公开的应用源码与合成测试仓库，不含用户书目、PDF、照片、馆藏资料、向量、AI 模型、笔记、账号或签名证书。模型与书库由使用者通过自己的存储设备提供。
 
-Run the workflow to compile the complete arm64 simulator and device targets. The resulting unsigned IPA requires signing before installation. Native tests and device tests are reported separately.
+## 当前构建输入
+
+- `藏书-iPhone-iPad-功能同步版-源码.zip.b64`：46 个 App Swift 文件及合成测试。
+- `phone-feature-sync-source-manifest.json`：当前源码及逐文件校验值、与已交付源码的差异范围。
+- `.github/workflows/build-phone-feature-sync.yml`：在这些输入更新或手动触发时，使用标准 macOS runner 编译。
+
+工作流实际执行现有非局部 DINO 套件、年份排序、自动重连策略和 PDF 几何检查，构建 arm64 模拟器与 iOS 设备目标，并在 iPhone 和 iPad 模拟器运行使用合成 PDF 的生产阅读器探针。探针验证实际开书、页码导航、旋转、复制标签和重新打开；它只在 Debug 构建及明确环境标记下运行，Release 没有测试入口。
+
+未变的 86 项局部 DINO 历史数值检查仅在三个输入逐字节核验后复用，不标为本次重新执行。源码检查、编译、模拟器运行和真机验收分别记录；模拟器探针不是 XCTest UI 自动化测试，也不能替代外接硬盘和大 PDF 的真机验收。是否通过须以对应 Actions 任务及其产物为准。
+
+成功产物名为 `Unsigned-Bookshelf-iPhone-iPad-Feature-Sync`，包含未签名 IPA、校验值、测试结果、构建日志及模拟器探针证据。IPA 仍需通过用户自己的签名安装工具安装。
+
+1.8.0 的历史源码与构建工作流保留，原有私人仓库未改变。运行时依赖使用固定摘要的 Microsoft ONNX Runtime 官方发布文件，并保留许可说明。
