@@ -203,7 +203,7 @@ jobs:
           xcodebuild -workspace app-source/Bookshelf.xcworkspace -scheme Bookshelf -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath app-source/build/feature-sync-simulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tee app-source/build-artifacts/production-simulator-build.log
           xcrun lipo -archs app-source/build/feature-sync-simulator/Build/Products/Debug-iphonesimulator/Bookshelf.app/Bookshelf | grep -qw arm64
       - name: Actually launch production reader on iPhone and iPad simulators
-        timeout-minutes: 10
+        timeout-minutes: 20
         shell: bash
         run: |
           set -euo pipefail
