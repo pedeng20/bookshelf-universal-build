@@ -8,8 +8,8 @@
 
 ## 当前构建输入
 
-- `藏书-iPhone-iPad-功能同步版-源码.zip.b64`：46 个 App Swift 文件及合成测试。
-- `phone-feature-sync-source-manifest.json`：当前源码及逐文件校验值、与已交付源码的差异范围。
+- `藏书-iPhone-iPad-功能同步版-源码-v2.zip.b64`：46 个 App Swift 文件及合成测试。
+- `phone-feature-sync-source-manifest-v2.json`：当前源码及逐文件校验值、与已交付源码的差异范围。
 - `.github/workflows/build-phone-feature-sync.yml`：在这些输入更新或手动触发时，使用标准 macOS runner 编译。
 
 工作流实际执行现有非局部 DINO 套件、年份排序、自动重连策略和 PDF 几何检查，构建 arm64 模拟器与 iOS 设备目标，并在 iPhone 和 iPad 模拟器运行使用合成 PDF 的生产阅读器探针。探针验证实际开书、页码导航、旋转、复制标签和重新打开；它只在 Debug 构建及明确环境标记下运行，Release 没有测试入口。
