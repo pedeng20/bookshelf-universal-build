@@ -2,7 +2,7 @@
 
 This public repository builds the reviewed application source and synthetic tests for Bookshelf 1.8.1 (build 18), targeting iPhone and iPad on iOS/iPadOS 17 or later.
 
-The next source input is `藏书-iPhone-iPad-功能同步版-源码-v9.zip.b64`, with `phone-feature-sync-source-manifest-v9.json`. This candidate is not a delivered release. Freezing source does not claim that native builds or runtime checks have passed.
+The next source input is `藏书-iPhone-iPad-功能同步版-源码-v10.zip.b64`, with `phone-feature-sync-source-manifest-v10.json`. This candidate is not a delivered release. Freezing source does not claim that native builds or runtime checks have passed.
 
 Every successful build must execute all 3,953 available native assertions in that run, compile the complete production ARM simulator app, launch its synthetic PDF reader probe on both iPhone and iPad simulators, and compile and verify the universal unsigned device IPA. The unchanged 86 historical local-DINO assertions are separately identified and their exact inputs verified. The runtime probes are not XCTest UI tests or physical-device tests.
 
