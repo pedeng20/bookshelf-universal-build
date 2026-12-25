@@ -1,0 +1,851 @@
+{
+  "format": "bookshelf-phone-feature-sync-source-v1",
+  "status": "source_frozen_not_compiled",
+  "version": "1.8.1",
+  "build": "18",
+  "repository_full_name": "pedeng20/bookshelf-universal-build",
+  "source_name": "藏书-iPhone-iPad-功能同步版-源码-v9.zip",
+  "sha256": "d9ea04a63a7f4f4534e1046f29a8ae5569173595c9d979664d82e790595fb2a1",
+  "bytes": 385542,
+  "files": [
+    {
+      "path": ".github/workflows/build-ios.yml",
+      "bytes": 905,
+      "sha256": "e292fab1987c451236bd4f6afbf16f0df4a6558d91b4166e244c9d9a4d575437"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 332,
+      "sha256": "4b9fef70c940cfe75f01cac633ccfa02e4f9bdc6ab061057596527a84bd2b47b"
+    },
+    {
+      "path": "App/Assets.xcassets/AccentColor.colorset/Contents.json",
+      "bytes": 180,
+      "sha256": "293764f8100eea32afd972caa0cbbd4b4f1345fb465a998fec0edb9a45321588"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "bytes": 13640,
+      "sha256": "cfbd43bc7f0a66bbbced1ea7b48a78485422e36c74cce7031b19fe95450f3756"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-152.png",
+      "bytes": 2515,
+      "sha256": "db68c23fdcc8dfdaac3ede5e16c949c30c9fbcfc3339c725c0c65ab8ee5aa2cd"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-167.png",
+      "bytes": 2584,
+      "sha256": "9e8ada12919b59bedd2bdafdce4af7c71723b8f484e0c602c2712b7345e45b9b"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-20.png",
+      "bytes": 569,
+      "sha256": "7fb934835b7e810e2687bfb23cbcea7d1fcde63ff56b0fe9bd1d4b643842d518"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-29.png",
+      "bytes": 729,
+      "sha256": "109e47b24a7799c2a279a15d841a5959ee26363867762a844fd40a0b51b74ea2"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-40.png",
+      "bytes": 905,
+      "sha256": "d5204c7fda77c345e3a69f469e0aa978479f375aa3a34a981751c22471ad71b4"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-58.png",
+      "bytes": 1212,
+      "sha256": "8c516b5431433b63373c62765f6038c91990af19041987677c8c069ad997547c"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-76.png",
+      "bytes": 1466,
+      "sha256": "8e7291a6b54fcd2a050c7c09d2d32e125d53d14f264f19415c9ca56ba2f1ca05"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/AppIcon-80.png",
+      "bytes": 1531,
+      "sha256": "498ec08e423f99ef9a1e417d18246c1b734efb9550aea375f4289c843c19078c"
+    },
+    {
+      "path": "App/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "bytes": 222,
+      "sha256": "9016acc3af079e75d80376f53266edf8dbc012952ab83234e108db92d0491e5b"
+    },
+    {
+      "path": "App/Assets.xcassets/Contents.json",
+      "bytes": 40,
+      "sha256": "10e3b5dc202f1cd9fad1f688c8fc9fe9e9669bf3f8295e67d216b10fd99b6f49"
+    },
+    {
+      "path": "App/BookshelfApp.swift",
+      "bytes": 694,
+      "sha256": "1dd8cb65f37301f934679a30edef6fd2e3cffa3cc0b29c1817c079ac5b76beea"
+    },
+    {
+      "path": "App/DINOGlobalNumerics.swift",
+      "bytes": 7443,
+      "sha256": "35490ef3c517e48669340ee5c781514da6e661453ee996300d5bb31b799b645c"
+    },
+    {
+      "path": "App/DINONumerics.swift",
+      "bytes": 12442,
+      "sha256": "81ac0b0d4a5c973f4f800d1e2c52ea08817dd656f8b5f95089abf4b5951cdfe2"
+    },
+    {
+      "path": "App/DINOQueryRaster.swift",
+      "bytes": 7807,
+      "sha256": "1e5960e9084e0b655ad17cc48f8df9a19005768b2cbe3cc5d2ea96c5bd61c443"
+    },
+    {
+      "path": "App/DINOSearchEngine.swift",
+      "bytes": 76616,
+      "sha256": "1616751d21bdc2f7d2c3c6afa5fab851bb0c1bc7ce81d7449b20a9ffa20d5d48"
+    },
+    {
+      "path": "App/ImageQueryCropView.swift",
+      "bytes": 8656,
+      "sha256": "937c3fb9927ba5096e2df7d974145575404227138d96dda6dba48ba6c871d10c"
+    },
+    {
+      "path": "App/ImageSearchStore.swift",
+      "bytes": 27174,
+      "sha256": "b11df152883648ad04cfd687fb4298a92fc27832ca800e6c3dc51090733cbf7e"
+    },
+    {
+      "path": "App/ImageSearchView.swift",
+      "bytes": 43130,
+      "sha256": "1e80bffe49bd5ccd4c219b7d61a6dc1b64f5e64badb00400d721de8e45b71f4d"
+    },
+    {
+      "path": "App/Info.plist",
+      "bytes": 1660,
+      "sha256": "d7d55efa54732ceda76675d1553cf6e1e2534ca2fa30a036eaeff664a17d9d6b"
+    },
+    {
+      "path": "App/LibraryStore.swift",
+      "bytes": 68735,
+      "sha256": "3574d0faee1cf18c2017222af51d44cde0c555f7847109d8f411bdfaff4a5b49"
+    },
+    {
+      "path": "App/Models/BookEncodingStatus.swift",
+      "bytes": 15885,
+      "sha256": "399977022079b23362ac1f5f798d8a92d259494511e4370294841ed1da4a005b"
+    },
+    {
+      "path": "App/Models/Catalog.swift",
+      "bytes": 12379,
+      "sha256": "43f615b538bc4fc2b6a35672054cf19eddd6c953c7e9ce9c56a04fe02b2d0237"
+    },
+    {
+      "path": "App/Models/DINOQueryRuntimeScope.swift",
+      "bytes": 491,
+      "sha256": "7e6ec27fcecf6d45e15171967a7615e5dcd898b7d52e31bf342845b344c05a19"
+    },
+    {
+      "path": "App/Models/DINOSourceResolver.swift",
+      "bytes": 10572,
+      "sha256": "a93f32c350c0321127a6acc947b22187943a7add765d0e33a7c25e487c1c408b"
+    },
+    {
+      "path": "App/Models/GroupingSupplement.swift",
+      "bytes": 4563,
+      "sha256": "d56e3332b5fec4d44a2868124ae9fbe7404d188cba448bb12199b783fec68160"
+    },
+    {
+      "path": "App/Models/ImageQueryCropGeometry.swift",
+      "bytes": 6583,
+      "sha256": "c8a9a65c1af150f7f76907dab45d2b0ab478ddb4a2a49fbf6ce1e4b89d71b16d"
+    },
+    {
+      "path": "App/Models/ImageSearchBatchCoverage.swift",
+      "bytes": 2228,
+      "sha256": "3dbd37a22f461ae003cdf4b6a3594280495df74eadcab3f4950e4728ad57f087"
+    },
+    {
+      "path": "App/Models/ImageSearchFilters.swift",
+      "bytes": 8355,
+      "sha256": "89edc18a5c4fcfae1a6541a5ee075a245484839af525c82433798cd0f1f9f30b"
+    },
+    {
+      "path": "App/Models/ImageSearchPreviewBitmap.swift",
+      "bytes": 1319,
+      "sha256": "316daff829d0b2c8a0373a6a73c96648b6d4f1b5eebfde042e99734db01ca1b0"
+    },
+    {
+      "path": "App/Models/ImageSearchPreviewCache.swift",
+      "bytes": 1903,
+      "sha256": "cb444d93d62054b4bb049b587d9c9e571ab6e395efcf1d4a9c0f3286a9a6df4e"
+    },
+    {
+      "path": "App/Models/ImageSearchResultNavigation.swift",
+      "bytes": 1939,
+      "sha256": "3c47350ad4111b2f5250709983f9142b9224e3ebf01c13f2760314a4e7b3f968"
+    },
+    {
+      "path": "App/Models/IntakeHistory.swift",
+      "bytes": 7743,
+      "sha256": "96a5ef20c8e65113a89ab778afb7b84311ac0ed410b86ef6662b9ed6ecbe9322"
+    },
+    {
+      "path": "App/Models/LibraryReconnectPolicy.swift",
+      "bytes": 1990,
+      "sha256": "83e8a746ce446f8c8155416119926e811296f7f319929750147ae4c277a15f42"
+    },
+    {
+      "path": "App/Models/LibraryResourceLocator.swift",
+      "bytes": 7475,
+      "sha256": "72bd268248fbe55aafe1d0e47631531418355f918ff92cda326e2cd3a101e105"
+    },
+    {
+      "path": "App/Models/MuseumCatalog.swift",
+      "bytes": 19297,
+      "sha256": "debefc9bf8ecfe37bc1e6beaea169ff1bcd3ab95c9cb3e04d09998cf41717fea"
+    },
+    {
+      "path": "App/Models/NewBookClassification.swift",
+      "bytes": 10379,
+      "sha256": "d820dc31c90dad54686d5f76d369188f426bc247f506fd6f7bdf4d2d50f251dd"
+    },
+    {
+      "path": "App/Models/NewBookFileHasher.swift",
+      "bytes": 1141,
+      "sha256": "460d58478720f80af89919cdf0f12ee32ce87256cfb1ff95be84f4217f37c052"
+    },
+    {
+      "path": "App/Models/NewBookIntakeSubmission.swift",
+      "bytes": 3734,
+      "sha256": "0db409b0544a912b9d1101bd47d75d6ffe00006546c7340671540ea64090736a"
+    },
+    {
+      "path": "App/Models/ReaderFileRevision.swift",
+      "bytes": 1841,
+      "sha256": "193bf299027a786315832b4668aa6a7e62b0a3984f7a4cf31ac32761a94c1bc5"
+    },
+    {
+      "path": "App/Models/ReaderPageLayoutLimits.swift",
+      "bytes": 1477,
+      "sha256": "8970a4bdf72f7269e60243b18ca881585ac3ae0d3f654f6a7b1894a7fee4d6c2"
+    },
+    {
+      "path": "App/Models/ReaderPersonalData.swift",
+      "bytes": 12043,
+      "sha256": "b472c4dda101f54e787cf742db35758751973460970d8104d5e8920ad160655a"
+    },
+    {
+      "path": "App/Models/ShelfCatalogIndex.swift",
+      "bytes": 14858,
+      "sha256": "8cb046eaf02806c9e79eae471809bf62e97657aadb5dc687131879c4d912a82f"
+    },
+    {
+      "path": "App/Models/ShelfGrouping.swift",
+      "bytes": 14211,
+      "sha256": "ed1098cbf31b687102c12178eba741e4be6e5e2ffbafab26c883b207f7f46c64"
+    },
+    {
+      "path": "App/MuseumBrowseStore.swift",
+      "bytes": 8709,
+      "sha256": "a539b45ed539b35871ccd15e2dc4930c0c7cfab60f2630ec557c61962b648757"
+    },
+    {
+      "path": "App/NewBookIntake.swift",
+      "bytes": 35968,
+      "sha256": "ae609e875784419c7bd3e3275881fa2f20a0b569bc63f6b4e5bb367914a008d4"
+    },
+    {
+      "path": "App/NewBookIntakeView.swift",
+      "bytes": 35921,
+      "sha256": "3c0850951cd20c4c358306d81a3997ea0474eedf742c026b003fcdc1f063e066"
+    },
+    {
+      "path": "App/ONNXRuntime-LICENSE.txt",
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "path": "App/PrivacyInfo.xcprivacy",
+      "bytes": 824,
+      "sha256": "f6c2e53fbc2264bb21238046b82e800fe95da28b992859e868c91db31a95fb1f"
+    },
+    {
+      "path": "App/Reader/PDFCanvasView.swift",
+      "bytes": 26438,
+      "sha256": "cac30bd158ee783130cd83620625d0bce94c410dea8b42c1c00b4e4843a1a4bd"
+    },
+    {
+      "path": "App/Reader/PDFReadingView.swift",
+      "bytes": 14871,
+      "sha256": "13902bdf517a1d85bc7d07d156272c9342b9ddf23cdc786ff1788470fe5e2538"
+    },
+    {
+      "path": "App/Reader/ReaderAnnotations.swift",
+      "bytes": 2469,
+      "sha256": "c9d4a8cf236247b3cd323572cecef2854025ecf3d5adfef545a12431130ca33d"
+    },
+    {
+      "path": "App/Reader/ReaderDocumentSession.swift",
+      "bytes": 37674,
+      "sha256": "9af6a01ff1d0d4bccf1a645129b9e8025f2a83984cc864166e097de45ae851a9"
+    },
+    {
+      "path": "App/Reader/ReaderSmokeProbe.swift",
+      "bytes": 24438,
+      "sha256": "11f5bd0e7808e8acfbaea7045936d2f54d0817e60402ce80b55939813a613290"
+    },
+    {
+      "path": "App/Reader/ReaderThumbnails.swift",
+      "bytes": 3009,
+      "sha256": "9c88a3a0ecdd8650e9e149414837006c189ae58db44fb031eaac6671e3655d38"
+    },
+    {
+      "path": "App/Views/CollectionFolderView.swift",
+      "bytes": 13961,
+      "sha256": "746a3229ab42da7c27ab9d68b1526764ce64617a8c299c704646459d20f39031"
+    },
+    {
+      "path": "App/Views/IntakeHistoryView.swift",
+      "bytes": 8115,
+      "sha256": "37b32d8d330fc179d0ac43db3f74aed45a6abd5ff02b395fdf8fda4d5d65ed2e"
+    },
+    {
+      "path": "App/Views/LibraryView.swift",
+      "bytes": 47859,
+      "sha256": "d49620faaea3d1022ddfd048437381e91cdeb4cf4c5ebf1ae267d35e942cdb40"
+    },
+    {
+      "path": "App/Views/MuseumBrowseView.swift",
+      "bytes": 24490,
+      "sha256": "9011c20f0570dc324a67405d896d5dfa3f871de037572dfc45b4a1aa876d21f7"
+    },
+    {
+      "path": "App/Views/PageFavoritesView.swift",
+      "bytes": 5160,
+      "sha256": "56ffd5aa98b75a206c154cd9d77ad92530e3027a6e074d3fe2419e3bbb8567c4"
+    },
+    {
+      "path": "App/Views/SearchResultsPresentation.swift",
+      "bytes": 3352,
+      "sha256": "01cff63673b6a6380607b35be4f86b1c2014f87ebeb3c7dcc4aedcc3d4454cd8"
+    },
+    {
+      "path": "Bookshelf.xcodeproj/project.pbxproj",
+      "bytes": 23147,
+      "sha256": "722928ccdda9b9aadfe2eedc16cdf4ab466241ffe2a8ae9142f4f85fff5ff278"
+    },
+    {
+      "path": "Bookshelf.xcodeproj/xcshareddata/xcschemes/Bookshelf.xcscheme",
+      "bytes": 2147,
+      "sha256": "c21e6cb8d8b83298209542134c4de008aeb59036f8c1ce6a033572c2ea1a73ef"
+    },
+    {
+      "path": "Podfile",
+      "bytes": 380,
+      "sha256": "f172eddb4ab3fb5a78da5c997d7a1e4b0a949ebfe116cc201f4bfb325a5d8ccf"
+    },
+    {
+      "path": "README_打包安装.md",
+      "bytes": 11521,
+      "sha256": "4559fe885a4bf272e9bcb45e13dd4b027020c7c69116c780c95a109717bfa872"
+    },
+    {
+      "path": "Scripts/build-ipa.sh",
+      "bytes": 7087,
+      "sha256": "a0dffdfbbd450054303516b6fcb49f9903ddb547474e779affc671b47d78aa6e"
+    },
+    {
+      "path": "Scripts/onnxruntime_vendor_manifest.json",
+      "bytes": 12783,
+      "sha256": "aef6e5850a69334c81636e649c32533064bee39bcaa62650539d245b5ad37410"
+    },
+    {
+      "path": "Scripts/prepare-search-runtime.sh",
+      "bytes": 449,
+      "sha256": "1f12d236fc622184662fa207edf01d49853a7556187ecc0b6c7c404690308473"
+    },
+    {
+      "path": "Scripts/prepare_search_vendor.py",
+      "bytes": 13315,
+      "sha256": "b5625dbce7866053fa8d0a8eb67deeeebc5222c5c4fb5634451c5d28cb4a43cf"
+    },
+    {
+      "path": "Scripts/test-book-encoding-status-on-mac.sh",
+      "bytes": 462,
+      "sha256": "52e545e4aba7581b3104b494a9785dafb8a4acb68a0090472512e42c3cb1be83"
+    },
+    {
+      "path": "Scripts/test-feature-sync-additional-on-mac.sh",
+      "bytes": 964,
+      "sha256": "2039858eebad3870b33cd4b76213d6ec1e043f37c525033837b5e472a6b70e1a"
+    },
+    {
+      "path": "Scripts/test-intake-feedback-on-mac.sh",
+      "bytes": 752,
+      "sha256": "5bd0c5dceae9c07bfc56247df0de29a16939b5ef3febb8b63ac1356b9d0fdb66"
+    },
+    {
+      "path": "Scripts/test-intake-history-on-mac.sh",
+      "bytes": 411,
+      "sha256": "3040dd6fb2dabf6dbc010bb4f5ae37d34e152d569faa22065d7afae5319e5483"
+    },
+    {
+      "path": "Scripts/test-intake-taxonomy-on-mac.sh",
+      "bytes": 843,
+      "sha256": "074e646d74df3cee4afb04ff0dee3ff8d2c426ea5f5d5d738b1bbab30d7ef710"
+    },
+    {
+      "path": "Scripts/test-library-reconnect-on-mac.sh",
+      "bytes": 363,
+      "sha256": "0499384f0e4e9500bba10eb2dc284c70bacfc4a31bc52084797d7b2b84245f58"
+    },
+    {
+      "path": "Scripts/test-on-mac.sh",
+      "bytes": 6751,
+      "sha256": "20f55e8012a177506f440a7d6db365b3a4c1a15c5aa4a6b5303748011b571b9d"
+    },
+    {
+      "path": "Scripts/test-reader-smoke-on-simulator.sh",
+      "bytes": 9916,
+      "sha256": "1e1cda659919689e641c5af04ae980fcef314a4296db3797ee3c25fed1189311"
+    },
+    {
+      "path": "Tests/BookEncodingStatusBehaviorTests.swift",
+      "bytes": 15907,
+      "sha256": "2076076984ad4696deff50c250d6b07cb48c4fdefde654c34b0c09dd57845084"
+    },
+    {
+      "path": "Tests/DINOGlobalNumericsBehaviorTests.swift",
+      "bytes": 7155,
+      "sha256": "42ad52c9e410355849b62d067520dda392a89e5581a5a09c4c449968bf38f157"
+    },
+    {
+      "path": "Tests/DINONumericsBehaviorTests.swift",
+      "bytes": 7492,
+      "sha256": "6f7475d966481550b0b12a64d458a922bca1ea8ee44cdafe31daf0634268b848"
+    },
+    {
+      "path": "Tests/DINOQueryRasterBehaviorTests.swift",
+      "bytes": 4396,
+      "sha256": "a61d13d5c364f35566e1c211c862a5e9eb2f6cd42e5300d093cacba2ad80b197"
+    },
+    {
+      "path": "Tests/DINOQueryRuntimeScopeBehaviorTests.swift",
+      "bytes": 5729,
+      "sha256": "b0eca6117882edede28eca7bdcb8f666a6c4e307f4d3851f0b348083704cc5a8"
+    },
+    {
+      "path": "Tests/DINOSourceResolverBehaviorTests.swift",
+      "bytes": 11301,
+      "sha256": "eb71bf30092ca728820a0835c7d2ebdbccccac27b702b89d69e11da0bfeb0a32"
+    },
+    {
+      "path": "Tests/GroupingSupplementBehaviorTests.swift",
+      "bytes": 4213,
+      "sha256": "de2bba604d0e48901df14c4144ff32b83f8110e0f703611aa4a89fc49c8fbf08"
+    },
+    {
+      "path": "Tests/ImageQueryCropBehaviorTests.swift",
+      "bytes": 6993,
+      "sha256": "42bf03183f6a64930b2280d57117bd391ac9a8432767200ec9c23a73d54fb21e"
+    },
+    {
+      "path": "Tests/ImageSearchBatchCoverageBehaviorTests.swift",
+      "bytes": 5538,
+      "sha256": "87bde63acdbfa96a3121c1b297e5e5444e798a381122b79d78b8dde453f3ba19"
+    },
+    {
+      "path": "Tests/ImageSearchFiltersBehaviorTests.swift",
+      "bytes": 10430,
+      "sha256": "3a0c5ef4089acf03c0c5c4a9634d509ff88c3ca3e9ec61ecb6d5216be4f8baa1"
+    },
+    {
+      "path": "Tests/ImageSearchPreviewMemoryBehaviorTests.swift",
+      "bytes": 6801,
+      "sha256": "c64ab9069cee0536e7123f0de24e9b02342124af95182e1f811e95f8ccc46617"
+    },
+    {
+      "path": "Tests/ImageSearchResultNavigationBehaviorTests.swift",
+      "bytes": 6402,
+      "sha256": "889a549f04adbea0718ccb8967deed2a5368468618e6a0d8adf1248638d613b1"
+    },
+    {
+      "path": "Tests/IntakeFeedbackBehaviorTests.swift",
+      "bytes": 15512,
+      "sha256": "741049d489f421446701864bb8b35495f15e5ada9cc437c0aa96939b82fd1d0d"
+    },
+    {
+      "path": "Tests/IntakeHistoryBehaviorTests.swift",
+      "bytes": 10840,
+      "sha256": "dc56fc99807c4af5e5d73a68178f73c42f0d14d1248fab7b9d4f67315ba89e48"
+    },
+    {
+      "path": "Tests/LibraryReconnectPolicyBehaviorTests.swift",
+      "bytes": 5168,
+      "sha256": "ef94f83f6dfde7eb866201d2fb6ef59d79644daf5de2ca0e2212d98dded417a3"
+    },
+    {
+      "path": "Tests/LibraryResourceLocatorBehaviorTests.swift",
+      "bytes": 8621,
+      "sha256": "e3ac4983d80385bd4d790ea7574616043c437c68521fc73ac1374f83d19e2448"
+    },
+    {
+      "path": "Tests/MuseumCatalogBehaviorTests.swift",
+      "bytes": 41172,
+      "sha256": "04d9d45fd3b58e98b9e060c38af341b34ce8fd59397648b6da2e54e4d94d6810"
+    },
+    {
+      "path": "Tests/NewBookIntakeBehaviorTests.swift",
+      "bytes": 19068,
+      "sha256": "d933274e5f8ca76b94d4f25c99e9972ae2b88146c233a6fb84baf3b2b7791a17"
+    },
+    {
+      "path": "Tests/NewBookIntakeLifecycleBehaviorTests.swift",
+      "bytes": 20881,
+      "sha256": "6742ec39f375bc0b86a63557c03a8886dfd332734b285b4d764f933625d879c6"
+    },
+    {
+      "path": "Tests/NewBookTaxonomyBehaviorTests.swift",
+      "bytes": 170522,
+      "sha256": "ae1aa633c315a092238a981833d3724229ad4eabf2cab11ac834d3fc7efaa269"
+    },
+    {
+      "path": "Tests/ReaderFileRevisionBehaviorTests.swift",
+      "bytes": 6553,
+      "sha256": "c25f5ff80a8782051472f124088109bb9021ba0ef5ed8dea61db8835368dc451"
+    },
+    {
+      "path": "Tests/ReaderPageLayoutLimitsBehaviorTests.swift",
+      "bytes": 3901,
+      "sha256": "9708029f6b327cc6032be552f4eb6784c883a2f77880562278d721c7add80baf"
+    },
+    {
+      "path": "Tests/ReaderPersonalDataBehaviorTests.swift",
+      "bytes": 10701,
+      "sha256": "103d6bfe704440bf9b84fb2673159545965f4e9965b0dde2904fc952a55fa76c"
+    },
+    {
+      "path": "Tests/ShelfCatalogIndexBehaviorTests.swift",
+      "bytes": 17683,
+      "sha256": "f175c876ed6151130342c71538aea0b8e390bf2f79a2456130c4f1e642e60b3b"
+    },
+    {
+      "path": "Tests/ShelfGroupingBehaviorTests.swift",
+      "bytes": 16937,
+      "sha256": "f230f8fde5a8cd9b5e2f94413eca6a6b06b1bf639ca4e1e743d44d7cf344024e"
+    },
+    {
+      "path": "Tests/ShelfYearSortBehaviorTests.swift",
+      "bytes": 9428,
+      "sha256": "5baf55969f44c70ac7b177afba1c135bf4f8ba67c5a1a743e220de68a8e1b089"
+    },
+    {
+      "path": "Tests/dino_global_numerical_reference.json",
+      "bytes": 21870,
+      "sha256": "1748d0bbe4cdc045f7f47e6ac859f9407cf8d58755fc6e583341e715ecede8fe"
+    },
+    {
+      "path": "Tests/dino_global_source_review.json",
+      "bytes": 974,
+      "sha256": "19cdf2ffe34365b2e30ce8bb95820f9708ca6c9ad36c85693a3d92de6e3920b4"
+    },
+    {
+      "path": "Tests/dino_numerical_reference.json",
+      "bytes": 22951,
+      "sha256": "1a62266c0e292b31c8f432e45a35b7dc2011a8cc2332e342fd83045d4592e547"
+    },
+    {
+      "path": "Tests/dino_query_raster_reference.json",
+      "bytes": 8470,
+      "sha256": "6890e01714178d29c67e6e67b2aab764be1d486123ca69bf8783430f9ba3ef38"
+    },
+    {
+      "path": "Tests/dino_query_raster_source_review.json",
+      "bytes": 888,
+      "sha256": "6ac994c2e4b3b851e171fe4ea0941ce6fb45d82b8631d7f6229b0cfad9ec638a"
+    },
+    {
+      "path": "Tests/verify_folder_shelf_project.py",
+      "bytes": 16828,
+      "sha256": "d6c9823f15a1f1ba8019c0351e650c1b6802885ca778bf174dc6de4331d81d68"
+    },
+    {
+      "path": "UIHarness/ScrollReturnUITests.swift",
+      "bytes": 10443,
+      "sha256": "d76ee94165186124f483dd1fe3d348a00222bb6d8291441efc4eae3af08b21e2"
+    },
+    {
+      "path": "UIHarness/ScrollUIHostApp.swift",
+      "bytes": 9313,
+      "sha256": "7c2a3d744b0e5e51444a9f5c2cc673dcbb7ee872cb1ef68d89bc74ffcb6ef2a2"
+    },
+    {
+      "path": "UIHarness/run-ui-test.py",
+      "bytes": 20715,
+      "sha256": "aa934430a8a53ec7f6a37810ad1072bf9d691c72d9ec9615d9562e9f4b0d7fb6"
+    },
+    {
+      "path": "UIHarness/summarize-ui-results.py",
+      "bytes": 6370,
+      "sha256": "154e6d6fd5fb04c9851605a06487985ac4a75d0442026ab1406a01c4198091e8"
+    },
+    {
+      "path": "UIHarness/test-search-return-ui.sh",
+      "bytes": 389,
+      "sha256": "e21d5c07de782da5afd0a5aef2427b8193e0a88453314b0a07b26f4aa1f21d5f"
+    }
+  ],
+  "baseline_source_name": "藏书-iPhone-iPad-通用版-源码.zip",
+  "baseline_source_sha256": "148b5c7bca4626782f411dbdb34cfa935380769a818a6fbb5c2b443bcafa5e7b",
+  "baseline_source_bytes": 356872,
+  "baseline_successful_run_id": 51702606221,
+  "baseline_artifact_sha256": "181c6672fdaa41a3ea689447d18ec443a0390c282cedd3a954a26a0e74f99cc1",
+  "previous_snapshot_name": "藏书-iPhone-iPad-功能同步版-源码-v8.zip",
+  "previous_snapshot_source_sha256": "6fb89f99ec4948984f85135c69f19cb85756d623ddb5f2cc5ab28c15c2f3aef3",
+  "previous_snapshot_source_bytes": 384163,
+  "allowed_App_revisions_from_previous_snapshot": [
+    "App/Reader/PDFCanvasView.swift",
+    "App/Reader/ReaderSmokeProbe.swift"
+  ],
+  "App_revisions_from_previous_snapshot": [
+    {
+      "path": "App/Reader/PDFCanvasView.swift",
+      "previous_sha256": "ca0153623222a5b72781c1065397bc1f2ae0a7fc121946608c4655c8236b7c23",
+      "current_sha256": "cac30bd158ee783130cd83620625d0bce94c410dea8b42c1c00b4e4843a1a4bd"
+    },
+    {
+      "path": "App/Reader/ReaderSmokeProbe.swift",
+      "previous_sha256": "d3a88ff460a536a1932c2e120da34304d1ac4415a2d8248781a8c0b600d424a6",
+      "current_sha256": "11f5bd0e7808e8acfbaea7045936d2f54d0817e60402ce80b55939813a613290"
+    }
+  ],
+  "previous_snapshot_member_changes": [
+    {
+      "path": "App/Reader/PDFCanvasView.swift",
+      "previous_sha256": "ca0153623222a5b72781c1065397bc1f2ae0a7fc121946608c4655c8236b7c23",
+      "current_sha256": "cac30bd158ee783130cd83620625d0bce94c410dea8b42c1c00b4e4843a1a4bd"
+    },
+    {
+      "path": "App/Reader/ReaderSmokeProbe.swift",
+      "previous_sha256": "d3a88ff460a536a1932c2e120da34304d1ac4415a2d8248781a8c0b600d424a6",
+      "current_sha256": "11f5bd0e7808e8acfbaea7045936d2f54d0817e60402ce80b55939813a613290"
+    }
+  ],
+  "reviewed_center_anchor_capture_restore_and_probe_delta_verified": true,
+  "manual_viewport_trace_required": true,
+  "manual_coordinate_trace_required": true,
+  "reviewed_App_revision_inputs": [
+    {
+      "path": "App/Reader/PDFCanvasView.swift",
+      "bytes": 26438,
+      "sha256": "cac30bd158ee783130cd83620625d0bce94c410dea8b42c1c00b4e4843a1a4bd"
+    },
+    {
+      "path": "App/Reader/ReaderSmokeProbe.swift",
+      "bytes": 24438,
+      "sha256": "11f5bd0e7808e8acfbaea7045936d2f54d0817e60402ce80b55939813a613290"
+    }
+  ],
+  "changed_original_members": [
+    "App/BookshelfApp.swift",
+    "App/ImageSearchView.swift",
+    "App/LibraryStore.swift",
+    "App/Models/ShelfCatalogIndex.swift",
+    "App/PrivacyInfo.xcprivacy",
+    "App/Reader/PDFCanvasView.swift",
+    "App/Reader/ReaderDocumentSession.swift",
+    "App/Views/LibraryView.swift",
+    "App/Views/SearchResultsPresentation.swift",
+    "Bookshelf.xcodeproj/project.pbxproj",
+    "Scripts/build-ipa.sh",
+    "Tests/verify_folder_shelf_project.py"
+  ],
+  "allowed_original_changes": [
+    "App/BookshelfApp.swift",
+    "App/ImageSearchView.swift",
+    "App/LibraryStore.swift",
+    "App/Models/ShelfCatalogIndex.swift",
+    "App/PrivacyInfo.xcprivacy",
+    "App/Reader/PDFCanvasView.swift",
+    "App/Reader/ReaderDocumentSession.swift",
+    "App/Views/LibraryView.swift",
+    "App/Views/SearchResultsPresentation.swift",
+    "Bookshelf.xcodeproj/project.pbxproj",
+    "Scripts/build-ipa.sh",
+    "Tests/ShelfCatalogIndexBehaviorTests.swift",
+    "Tests/verify_folder_shelf_project.py"
+  ],
+  "required_original_changes": [
+    "App/LibraryStore.swift",
+    "App/Models/ShelfCatalogIndex.swift",
+    "App/PrivacyInfo.xcprivacy",
+    "App/Views/LibraryView.swift",
+    "Bookshelf.xcodeproj/project.pbxproj",
+    "Scripts/build-ipa.sh",
+    "Tests/verify_folder_shelf_project.py"
+  ],
+  "new_members": [
+    "App/Models/LibraryReconnectPolicy.swift",
+    "App/Models/ReaderFileRevision.swift",
+    "App/Models/ReaderPageLayoutLimits.swift",
+    "App/Reader/ReaderSmokeProbe.swift",
+    "Scripts/test-feature-sync-additional-on-mac.sh",
+    "Scripts/test-library-reconnect-on-mac.sh",
+    "Scripts/test-reader-smoke-on-simulator.sh",
+    "Tests/LibraryReconnectPolicyBehaviorTests.swift",
+    "Tests/ReaderFileRevisionBehaviorTests.swift",
+    "Tests/ReaderPageLayoutLimitsBehaviorTests.swift",
+    "Tests/ShelfYearSortBehaviorTests.swift"
+  ],
+  "protected_original_members": [
+    ".github/workflows/build-ios.yml",
+    ".gitignore",
+    "App/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-152.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-167.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-20.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-29.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-40.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-58.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-76.png",
+    "App/Assets.xcassets/AppIcon.appiconset/AppIcon-80.png",
+    "App/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "App/Assets.xcassets/Contents.json",
+    "App/DINOGlobalNumerics.swift",
+    "App/DINONumerics.swift",
+    "App/DINOQueryRaster.swift",
+    "App/DINOSearchEngine.swift",
+    "App/ImageQueryCropView.swift",
+    "App/ImageSearchStore.swift",
+    "App/Info.plist",
+    "App/Models/BookEncodingStatus.swift",
+    "App/Models/Catalog.swift",
+    "App/Models/DINOQueryRuntimeScope.swift",
+    "App/Models/DINOSourceResolver.swift",
+    "App/Models/GroupingSupplement.swift",
+    "App/Models/ImageQueryCropGeometry.swift",
+    "App/Models/ImageSearchBatchCoverage.swift",
+    "App/Models/ImageSearchFilters.swift",
+    "App/Models/ImageSearchPreviewBitmap.swift",
+    "App/Models/ImageSearchPreviewCache.swift",
+    "App/Models/ImageSearchResultNavigation.swift",
+    "App/Models/IntakeHistory.swift",
+    "App/Models/LibraryResourceLocator.swift",
+    "App/Models/MuseumCatalog.swift",
+    "App/Models/NewBookClassification.swift",
+    "App/Models/NewBookFileHasher.swift",
+    "App/Models/NewBookIntakeSubmission.swift",
+    "App/Models/ReaderPersonalData.swift",
+    "App/Models/ShelfGrouping.swift",
+    "App/MuseumBrowseStore.swift",
+    "App/NewBookIntake.swift",
+    "App/NewBookIntakeView.swift",
+    "App/ONNXRuntime-LICENSE.txt",
+    "App/Reader/PDFReadingView.swift",
+    "App/Reader/ReaderAnnotations.swift",
+    "App/Reader/ReaderThumbnails.swift",
+    "App/Views/CollectionFolderView.swift",
+    "App/Views/IntakeHistoryView.swift",
+    "App/Views/MuseumBrowseView.swift",
+    "App/Views/PageFavoritesView.swift",
+    "Bookshelf.xcodeproj/xcshareddata/xcschemes/Bookshelf.xcscheme",
+    "Podfile",
+    "README_打包安装.md",
+    "Scripts/onnxruntime_vendor_manifest.json",
+    "Scripts/prepare-search-runtime.sh",
+    "Scripts/prepare_search_vendor.py",
+    "Scripts/test-book-encoding-status-on-mac.sh",
+    "Scripts/test-intake-feedback-on-mac.sh",
+    "Scripts/test-intake-history-on-mac.sh",
+    "Scripts/test-intake-taxonomy-on-mac.sh",
+    "Scripts/test-on-mac.sh",
+    "Tests/BookEncodingStatusBehaviorTests.swift",
+    "Tests/DINOGlobalNumericsBehaviorTests.swift",
+    "Tests/DINONumericsBehaviorTests.swift",
+    "Tests/DINOQueryRasterBehaviorTests.swift",
+    "Tests/DINOQueryRuntimeScopeBehaviorTests.swift",
+    "Tests/DINOSourceResolverBehaviorTests.swift",
+    "Tests/GroupingSupplementBehaviorTests.swift",
+    "Tests/ImageQueryCropBehaviorTests.swift",
+    "Tests/ImageSearchBatchCoverageBehaviorTests.swift",
+    "Tests/ImageSearchFiltersBehaviorTests.swift",
+    "Tests/ImageSearchPreviewMemoryBehaviorTests.swift",
+    "Tests/ImageSearchResultNavigationBehaviorTests.swift",
+    "Tests/IntakeFeedbackBehaviorTests.swift",
+    "Tests/IntakeHistoryBehaviorTests.swift",
+    "Tests/LibraryResourceLocatorBehaviorTests.swift",
+    "Tests/MuseumCatalogBehaviorTests.swift",
+    "Tests/NewBookIntakeBehaviorTests.swift",
+    "Tests/NewBookIntakeLifecycleBehaviorTests.swift",
+    "Tests/NewBookTaxonomyBehaviorTests.swift",
+    "Tests/ReaderPersonalDataBehaviorTests.swift",
+    "Tests/ShelfGroupingBehaviorTests.swift",
+    "Tests/dino_global_numerical_reference.json",
+    "Tests/dino_global_source_review.json",
+    "Tests/dino_numerical_reference.json",
+    "Tests/dino_query_raster_reference.json",
+    "Tests/dino_query_raster_source_review.json",
+    "UIHarness/ScrollReturnUITests.swift",
+    "UIHarness/ScrollUIHostApp.swift",
+    "UIHarness/run-ui-test.py",
+    "UIHarness/summarize-ui-results.py",
+    "UIHarness/test-search-return-ui.sh"
+  ],
+  "inherited_immutable_harness_members": [
+    "UIHarness/ScrollReturnUITests.swift",
+    "UIHarness/ScrollUIHostApp.swift",
+    "UIHarness/run-ui-test.py",
+    "UIHarness/summarize-ui-results.py",
+    "UIHarness/test-search-return-ui.sh"
+  ],
+  "App_swift_sources": 47,
+  "device_families": [
+    1,
+    2
+  ],
+  "artifact_name": "Unsigned-Bookshelf-iPhone-iPad-Feature-Sync",
+  "reused_local_DINO_assertions": 86,
+  "reused_local_DINO_inputs": [
+    "App/DINONumerics.swift",
+    "Tests/DINONumericsBehaviorTests.swift",
+    "Tests/dino_numerical_reference.json"
+  ],
+  "other_historical_assertions_reused": 0,
+  "historical_non_DINO_suites_rerun": true,
+  "expected_stable_suite_counts": {
+    "ReaderPersonalData": 59,
+    "ShelfGrouping": 55,
+    "GroupingSupplement": 11,
+    "New book intake behavior checks passed": 84,
+    "Image query crop behavior checks passed": 76,
+    "Query raster numerical checks passed": 99,
+    "Global CLS768 numerical checks passed": 103,
+    "Image search filtering": 74,
+    "DINO query runtime lifetime checks passed": 1822,
+    "Search preview memory": 25,
+    "Library resource locator": 34,
+    "DINO source resolver checks passed": 31,
+    "Image search batch coverage": 27,
+    "Image search result navigation": 46,
+    "Museum catalog": 456,
+    "New book intake lifecycle": 67,
+    "New book taxonomy": 386,
+    "Intake feedback": 74,
+    "Book encoding status": 148,
+    "Intake history": 57
+  },
+  "expected_shelf_catalog_minimum_assertions": 83,
+  "expected_new_suite_counts": {
+    "Library reconnect policy": 46,
+    "Shelf year sorting": 29,
+    "Reader page layout limits": 41,
+    "Reader file revision": 20
+  },
+  "expected_new_suite_minimum_counts": {},
+  "current_native_tests_executed": false,
+  "native_build_completed": false,
+  "actual_simulator_ui_test_performed": false,
+  "actual_iPhone_test_performed": false,
+  "actual_iPad_test_performed": false,
+  "source_only": true
+}
