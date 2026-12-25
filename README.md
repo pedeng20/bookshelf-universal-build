@@ -1,20 +1,11 @@
-# 藏书：iPhone / iPad 通用应用
+# Bookshelf universal feature sync
 
-此公开仓库仅保存经审阅的应用源码、合成测试与云编译工作流。个人书目、PDF、馆藏照片、模型、向量、笔记、签名和凭据不在此仓库。
+This public repository builds the reviewed application source and synthetic tests for Bookshelf 1.8.1 (build 18), targeting iPhone and iPad on iOS/iPadOS 17 or later.
 
-当前待验证版本：1.8.1（build 18），支持 iOS / iPadOS 17 及以后系统。
+The next source input is `藏书-iPhone-iPad-功能同步版-源码-v9.zip.b64`, with `phone-feature-sync-source-manifest-v9.json`. This candidate is not a delivered release. Freezing source does not claim that native builds or runtime checks have passed.
 
-- 双向年份排序并保存选择；记住已授权书库目录并重试恢复连接。
-- 手机结果每排两项，对比图同屏并排显示并支持独立放大。
-- 共用 PDF 阅读器加固开书、文件变化核验、布局与多标签交接。
-- 第八版补充混合横竖页的水平对齐，以及页面边界与手动视口恢复的真实运行检查。
+Every successful build must execute all 3,953 available native assertions in that run, compile the complete production ARM simulator app, launch its synthetic PDF reader probe on both iPhone and iPad simulators, and compile and verify the universal unsigned device IPA. The unchanged 86 historical local-DINO assertions are separately identified and their exact inputs verified. The runtime probes are not XCTest UI tests or physical-device tests.
 
-第八版源码：`藏书-iPhone-iPad-功能同步版-源码-v8.zip`，384163 字节。
+Reader evidence must retain all 15 checks, eight viewport measurements and reader state stages, five manual viewport snapshots, manual zoom/anchor comparisons, and explicit page/view/scroll coordinate diagnostics. A missing or failed gate prevents IPA publication.
 
-SHA256：`6fb89f99ec4948984f85135c69f19cb85756d623ddb5f2cc5ab28c15c2f3aef3`。
-
-工作流必须实际执行本轮 3953 项原生断言、完整 arm64 模拟器编译、iPhone 和 iPad 阅读器各 15 项运行检查、8 组实际页面几何测量，以及通用设备 IPA 编译后才能交付。86 项未改动的历史局部 DINO 数值断言仅在输入字节一致时复用，单独计数。
-
-运行探针使用合成 PDF，不是实体设备或真实外接盘验收，也不是 XCTest UI 自动化。仅源码冻结与本地工具校验不表示 IPA 或运行测试已通过。最终以 Actions 本轮结果及下载产物核验为准。
-
-本版修正混合页宽文档的手动缩放恢复：参考比例绑定实际捕获页，拒绝零尺寸窗口采样。运行证据包括五阶段手动视口快照和比较；保留原锚点要求，并独立核验同尺寸恢复的绝对缩放差不超过0.001。
+Only application source and synthetic test material are public. No personal library, books, PDFs, catalogues, photographs, embeddings, model files, certificates or account credentials are included. The generated IPA is unsigned and requires the user's own authorized signing and installation process.
